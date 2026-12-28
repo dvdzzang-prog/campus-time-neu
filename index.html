@@ -192,11 +192,12 @@ h1{margin:0;font-size:30px;line-height:1.16;font-weight:800;letter-spacing:-0.03
 .tt-view{width:100%}
 .tt-view[hidden]{display:none}
 .grid-card{background:var(--bg);border-radius:26px;padding:8px 4px 8px;box-shadow:var(--sh-out)}
-.grid-head{display:grid;grid-template-columns:20px repeat(5,minmax(0,1fr));align-items:center;padding:0 0 4px}
+.grid-scroll{position:relative;max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:16px}
+.grid-head{display:grid;grid-template-columns:20px repeat(5,minmax(0,1fr));align-items:center;padding:2px 0 4px;position:sticky;top:0;z-index:6;background:var(--bg);border-radius:16px 16px 0 0}
 .dh{display:flex;flex-direction:column;align-items:center;min-width:0}
 .dh-d{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;font-size:13px;font-weight:700;color:var(--text-2);line-height:1;letter-spacing:0}
 .dh.is-today .dh-d{background:var(--accent);color:#1F1412;font-weight:800}
-.grid-body{position:relative;display:grid;grid-template-columns:20px repeat(5,minmax(0,1fr));height:594px}
+.grid-body{position:relative;display:grid;grid-template-columns:20px repeat(5,minmax(0,1fr));height:1584px}
 .grid-body.weekshift{grid-template-columns:20px repeat(5,minmax(0,1fr))}
 .day-col[data-day="0"]{grid-column:2}
 .day-col[data-day="1"]{grid-column:3}
@@ -206,7 +207,7 @@ h1{margin:0;font-size:30px;line-height:1.16;font-weight:800;letter-spacing:-0.03
 .gl-times{position:absolute;inset:0;pointer-events:none}
 .hl{position:absolute;left:0;width:17px;text-align:right;font-size:11px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums;line-height:12px;transform:translateY(-50%);letter-spacing:0}
 .gl-lines{position:absolute;left:20px;right:0;top:0;bottom:0;pointer-events:none;
-  background-image:repeating-linear-gradient(to bottom,var(--hair) 0,var(--hair) 1px,transparent 1px,transparent 44px)}
+  background-image:repeating-linear-gradient(to bottom,var(--hair) 0,var(--hair) 1px,transparent 1px,transparent 66px)}
 .gl-lines::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:var(--hair)}
 .day-col{position:relative}
 .day-col::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--hair);pointer-events:none}
@@ -232,7 +233,8 @@ h1{margin:0;font-size:30px;line-height:1.16;font-weight:800;letter-spacing:-0.03
 .day-title{display:flex;align-items:center;gap:8px;padding:2px 6px 6px;font-size:15px;font-weight:800;letter-spacing:-0.02em}
 .day-title .dot{width:9px;height:9px;background:var(--accent)}
 .day-title em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--text-3)}
-.daygrid{position:relative;height:468px}
+.day-scroll{max-height:min(56vh,490px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:16px}
+.daygrid{position:relative;height:1248px}
 .daygrid .gl-lines{background-image:repeating-linear-gradient(to bottom,var(--hair) 0,var(--hair) 1px,transparent 1px,transparent 52px)}
 .daygrid .nowline{left:20px}
 .dblk{position:absolute;left:22px;right:1.5px;border:0;border-radius:16px;background:var(--cbg);color:var(--cink);padding:8px 12px 8px 14px;text-align:left;cursor:pointer;overflow:hidden;display:flex;align-items:center;gap:10px;font-family:inherit;
@@ -428,6 +430,7 @@ h1{margin:0;font-size:30px;line-height:1.16;font-weight:800;letter-spacing:-0.03
 .grad-big .of b{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
 .grad-eq{margin-top:4px;font-size:12.5px;letter-spacing:-0.015em;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
 .grad-eq b{font-weight:800;color:var(--text)}
+.grad-eq .grad-man{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--text-3)}
 .gbar{position:relative;height:18px;border-radius:999px;background:var(--bar-track);box-shadow:var(--sh-in-sm);overflow:hidden;margin-top:13px}
 .gbar-prev{position:absolute;left:0;top:0;bottom:0;background:var(--accent-cta)}
 [data-theme="dark"] .gbar-prev{background:var(--accent)}
@@ -596,18 +599,26 @@ h1{margin:0;font-size:30px;line-height:1.16;font-weight:800;letter-spacing:-0.03
 
 /* ---------- 학기 선택 · 관리 시트 ---------- */
 .term-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 0;padding:0;max-height:40vh;overflow-y:auto;overscroll-behavior:contain}
-.term-row{display:flex;align-items:center;gap:8px;width:100%;min-height:58px;padding:7px 14px;border:0;border-radius:20px;background:var(--bg);box-shadow:var(--sh-out-sm);text-align:left;color:inherit;cursor:pointer}
-.term-row:active{box-shadow:var(--sh-in-sm)}
+.term-row{display:flex;align-items:center;gap:4px;width:100%;min-height:62px;padding:5px 6px 5px 14px;border:0;border-radius:20px;background:var(--bg);box-shadow:var(--sh-out-sm);text-align:left;color:inherit}
 .term-row.is-view{box-shadow:var(--sh-out-sm),inset 0 0 0 1.5px rgba(233,106,80,.55)}
 .term-row.is-cur{box-shadow:var(--sh-out-sm),inset 0 0 0 1.5px var(--accent-cta)}
 [data-theme="dark"] .term-row.is-cur{box-shadow:var(--sh-out-sm),inset 0 0 0 1.5px var(--accent)}
-.term-row-main{display:flex;flex-direction:column;flex:1;min-width:0}
-.term-row-main b{font-size:15px;font-weight:800;letter-spacing:-0.018em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-row-main{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;min-height:48px;padding:0;border:0;background:transparent;text-align:left;color:inherit;cursor:pointer;font-family:inherit;border-radius:12px}
+.term-row-main:active{opacity:.72}
+.term-row-top{display:flex;align-items:center;gap:6px;min-width:0}
+.term-row-main b{font-size:14.5px;font-weight:800;letter-spacing:-0.018em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .term-row-main small{font-size:12px;font-weight:600;color:var(--text-2);margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .term-tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none}
 .term-tag.cur{background:var(--accent-soft);color:var(--accent-ink)}
 .term-tag.past{background:var(--chip);color:var(--text-2)}
 .term-tag.next{background:var(--chip);color:var(--text-3)}
+.term-act{width:44px;height:44px;flex:none;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--sh-out-sm);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-family:inherit}
+.term-act svg{width:17px;height:17px}
+.term-act:active{box-shadow:var(--sh-in-sm)}
+.term-act.del{color:var(--bad)}
+.term-act:disabled{opacity:.32;cursor:default;box-shadow:var(--sh-in-sm);color:var(--text-3)}
+.term-del-box{margin-top:10px;padding:12px 13px;border-radius:18px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:700;line-height:1.45}
+.term-del-box b{display:block;font-size:14.5px;font-weight:800;margin-bottom:3px}
 .term-note{margin:8px 0 0;font-size:12.5px;font-weight:500;color:var(--text-3);line-height:1.45}
 .confirm-box{margin-top:12px;padding:13px 14px;border-radius:20px;background:var(--bg);box-shadow:var(--sh-in-sm)}
 .confirm-box b{display:block;font-size:16px;font-weight:800;letter-spacing:-0.02em}
@@ -735,26 +746,30 @@ h1{margin:0;font-size:30px;line-height:1.16;font-weight:800;letter-spacing:-0.03
     <div class="tt-stage" id="ttStage">
       <div class="tt-view" id="ttWeek">
         <div class="grid-card">
-          <div class="grid-head" id="gridHead"></div>
-          <div class="grid-body" id="gridBody">
-            <div class="gl-times" id="glTimes" aria-hidden="true"></div>
-            <div class="gl-lines" aria-hidden="true"></div>
-            <div class="day-col" data-day="0"></div>
-            <div class="day-col" data-day="1"></div>
-            <div class="day-col" data-day="2"></div>
-            <div class="day-col" data-day="3"></div>
-            <div class="day-col" data-day="4"></div>
-            <div class="nowline" id="nowLine" hidden></div>
+          <div class="grid-scroll" id="gridScroll">
+            <div class="grid-head" id="gridHead"></div>
+            <div class="grid-body" id="gridBody">
+              <div class="gl-times" id="glTimes" aria-hidden="true"></div>
+              <div class="gl-lines" aria-hidden="true"></div>
+              <div class="day-col" data-day="0"></div>
+              <div class="day-col" data-day="1"></div>
+              <div class="day-col" data-day="2"></div>
+              <div class="day-col" data-day="3"></div>
+              <div class="day-col" data-day="4"></div>
+              <div class="nowline" id="nowLine" hidden></div>
+            </div>
           </div>
         </div>
       </div>
       <div class="tt-view" id="ttDay" hidden>
         <div class="grid-card day-card">
           <div class="day-title"><span class="dot"></span><span id="dayTitle">오늘 · 3월 31일 수요일</span><em id="dayCount">2개</em></div>
-          <div class="daygrid" id="dayGrid">
-            <div class="gl-times" id="dayTimes" aria-hidden="true"></div>
-            <div class="gl-lines" aria-hidden="true"></div>
-            <div class="nowline" id="dayNowLine" hidden></div>
+          <div class="day-scroll" id="dayScroll">
+            <div class="daygrid" id="dayGrid">
+              <div class="gl-times" id="dayTimes" aria-hidden="true"></div>
+              <div class="gl-lines" aria-hidden="true"></div>
+              <div class="nowline" id="dayNowLine" hidden></div>
+            </div>
           </div>
         </div>
       </div>
@@ -814,7 +829,7 @@ h1{margin:0;font-size:30px;line-height:1.16;font-weight:800;letter-spacing:-0.03
     <div id="reqList"></div>
     <button class="btn btn-ghost btn-full press req-add" type="button" id="btnReqAdd">
       <svg viewBox="0 0 24 24" class="ic" style="width:18px;height:18px"><path d="M12 5v14"/><path d="M5 12h14"/></svg>졸업필수 과목 추가</button>
-    <p class="req-tip">시간표에 지금 수강 중이거나 이수 완료한 필수 과목은 자동으로 취소선이 그어져요.</p>
+    <p class="req-tip">시간표에 지금 수강 중이거나 이전 학기·이수 완료한 필수 과목은 자동으로 취소선이 그어져요.</p>
 
     <!-- 과제·시험·팀플 -->
     <div class="sec-head">
@@ -981,7 +996,7 @@ function weekForSchedule(sc, dateStr){
 }
 function weekOfTerm(t, today){ return weekForSchedule(t.schedule, dstr(today)); }
 function makeTerm(id, year, grade, sem, past){
-  return { id:id, year:year, grade:grade, sem:sem, past:!!past, closed:false, locked:true,
+  return { id:id, year:year, grade:grade, sem:sem, past:!!past, archived:!!past, closed:false, locked:true,
            schedule:{ start:'', end:'', totalWeeks:16, midWeek:null, finalWeek:null },
            subjects:[], att:{}, memos:{}, cancelled:{} };
 }
@@ -1048,7 +1063,7 @@ function sampleTasks(){
   ];
 }
 function sampleGrad(){
-  return { totalReq:130, prevElec:{ count:3, credit:9 }, prevGen:{ count:4, credit:10 }, elecReq:0, genReq:0 };
+  return { totalReq:130, prevElec:{ count:0, credit:0 }, prevGen:{ count:0, credit:0 }, elecReq:0, genReq:0 };
 }
 function samplePastSubjects(){
   return [
@@ -1091,7 +1106,7 @@ function normalizeTimes(arr){
   var out = [];
   arr.forEach(function(it){
     if(!Array.isArray(it) || it.length < 3) return;
-    var d = clampInt(it[0], 0, 4), s = clampInt(it[1], 540, 1080), e = clampInt(it[2], 540, 1080);
+    var d = clampInt(it[0], 0, 4), s = clampInt(it[1], 0, 1440), e = clampInt(it[2], 0, 1440);
     if(e <= s) return;
     out.push([d, s, e]);
   });
@@ -1108,7 +1123,7 @@ function normalizeSubjectList(arr){
       id: String(x.id || ('s' + i + Date.now().toString(36))),
       name: String(x.name).trim().slice(0, 24),
       prof: String(x.prof || '').slice(0, 20),
-      credit: clampInt(x.credit, 1, 6),
+      credit: clampInt(x.credit, 0, 6),
       cat: fixCat(x.cat),
       building: String(x.building || '').slice(0, 12),
       roomNo: String(x.roomNo || '').slice(0, 12),
@@ -1141,7 +1156,7 @@ function normalizeTerm(raw){
   var cancelled = {};
   if(raw.cancelled && typeof raw.cancelled === 'object'){ Object.keys(raw.cancelled).forEach(function(k){ if(raw.cancelled[k]) cancelled[k] = true; }); }
   var id = String(raw.id || ('t' + year + '-' + grade + '-' + sem));
-  return { id:id, year:year, grade:grade, sem:sem, past:!!raw.past, closed:!!raw.closed, locked: raw.locked !== false,
+  return { id:id, year:year, grade:grade, sem:sem, past:!!raw.past, archived:!!(raw.archived || raw.past), closed:!!raw.closed, locked: raw.locked !== false,
            schedule:{ start:start, end:end, totalWeeks:tw, midWeek:mid, finalWeek:fin }, subjects:subjects, att:att, memos:memos, cancelled:cancelled };
 }
 function migrateTermIds(terms, curId, viewId){
@@ -1206,13 +1221,13 @@ function normalizeState(s){
   }
   d.currentTermId = ct.id;
   d.viewTermId = ct.id;   /* 다시 열면 항상 현재 학기부터 보여 준다 */
-  d.terms.forEach(function(t){ if(t.id === ct.id) t.past = false; });
+  d.terms.forEach(function(t){ if(t.id === ct.id){ t.past = false; t.archived = false; } });
 
   /* 졸업필수 목록: 전필·교필만 */
   if(Array.isArray(s.required)){
     d.required = s.required.filter(function(r){ return r && typeof r.name === 'string' && r.name.trim(); }).map(function(r, i){
       var c = fixCat(r.cat);
-      return { id: String(r.id || ('r' + i + Date.now().toString(36))), name: String(r.name).trim().slice(0, 30), credit: clampInt(r.credit, 1, 6), cat: (c === '교필' ? '교필' : '전필'), done: !!r.done };
+      return { id: String(r.id || ('r' + i + Date.now().toString(36))), name: String(r.name).trim().slice(0, 30), credit: clampInt(r.credit, 0, 6), cat: (c === '교필' ? '교필' : '전필'), done: !!r.done };
     });
   }
   if(Array.isArray(s.tasks)){
@@ -1377,7 +1392,7 @@ function switchTab(name){
   if(v2){ v2.classList.remove('enter'); void v2.offsetWidth; v2.classList.add('enter'); }
   $$('.tab').forEach(function(b){ var on = b.dataset.tab === name; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   window.scrollTo(0, 0);
-  if(name === 'timetable') renderTimetable();
+  if(name === 'timetable'){ ttScrollPending = true; ttScrollUser = false; dayScrollUser = false; renderTimetable(); }
   if(name === 'care') renderCare();
 }
 
@@ -1548,8 +1563,21 @@ function renderHero(){
 /* =========================================================
    9) 시간표 탭 렌더 + 일간 ↔ 주간 높이/페이드 모핑
    ========================================================= */
-var HOUR_H = 66, GRID_START = 540, GRID_END = 1080;
+var HOUR_H = 66, GRID_START = 0, GRID_END = 1440;
 var DAY_H = 52;
+var ttScrollPending = false, ttScrollUser = false, dayScrollUser = false;
+
+/* 24시간 격자(00:00 ~ 24:00) — 시간표 탭에 들어오면 09:00 위치로 자동 맞춤.
+   사용자가 손으로 스크롤한 뒤에는 다시 그려도 위치가 튀지 않게 그대로 둔다. */
+function ttScrollTop(){ return Math.max(0, (540 - GRID_START) / 60 * HOUR_H - 8); }
+function dayScrollTop(){ return Math.max(0, (540 - GRID_START) / 60 * DAY_H - 8); }
+function applyTtScroll(force){
+  var gs = $('#gridScroll'), ds = $('#dayScroll');
+  if(force){ ttScrollUser = false; dayScrollUser = false; }
+  if(gs && (!ttScrollUser || ttScrollPending)) gs.scrollTop = ttScrollTop();
+  if(ds && !dayScrollUser) ds.scrollTop = dayScrollTop();
+  ttScrollPending = false;
+}
 
 function renderDayGrid(){
   var t = now();
@@ -1558,8 +1586,9 @@ function renderDayGrid(){
   $('#dayTitle').textContent = '오늘 · ' + dateKoShort(today);
   $('#dayCount').textContent = list.length + '개';
   var times = '';
-  for(var h = 0; h <= 9; h++){ times += '<span class="hl" style="top:' + (h * DAY_H) + 'px">' + (9 + h) + '</span>'; }
+  for(var h = 0; h < 24; h++){ times += '<span class="hl" style="top:' + (h * DAY_H) + 'px">' + h + '</span>'; }
   $('#dayTimes').innerHTML = times;
+  $('#dayGrid').style.height = (24 * DAY_H) + 'px';
 
   var grid = $('#dayGrid');
   $$('.dblk', grid).forEach(function(el){ el.remove(); });
@@ -1591,6 +1620,13 @@ function renderDayGrid(){
 }
 
 var morphId = 0, morphTimer = 0;
+function fitViewScroll(v){
+  if(v === 'day'){
+    if(!dayScrollUser){ var ds = $('#dayScroll'); if(ds) ds.scrollTop = dayScrollTop(); }
+  } else {
+    if(!ttScrollUser || ttScrollPending){ var gs = $('#gridScroll'); if(gs) gs.scrollTop = ttScrollTop(); ttScrollPending = false; }
+  }
+}
 function setBView(v, animate){
   var prev = state.view;
   var stage = $('#ttStage'), weekV = $('#ttWeek'), dayV = $('#ttDay');
@@ -1601,6 +1637,7 @@ function setBView(v, animate){
   if(!animate || reduceMotion() || prev === v){
     weekV.hidden = (v !== 'week'); dayV.hidden = (v !== 'day');
     weekV.style.cssText = ''; dayV.style.cssText = ''; stage.style.cssText = '';
+    fitViewScroll(v);
     return;
   }
   var fromH = stage.offsetHeight;
@@ -1610,6 +1647,7 @@ function setBView(v, animate){
   show.style.cssText = 'opacity:0;transform:translateY(14px);';
   stage.style.height = fromH + 'px';
   stage.style.overflow = 'hidden';
+  fitViewScroll(v);
   var toH = show.offsetHeight;
   requestAnimationFrame(function(){ requestAnimationFrame(function(){
     if(myId !== morphId) return;
@@ -1684,8 +1722,9 @@ function renderTimetable(){
   $('#gridHead').innerHTML = headHTML;
 
   var timesHTML = '';
-  for(var h = 0; h <= 9; h++){ timesHTML += '<span class="hl" style="top:' + (h * HOUR_H) + 'px">' + (9 + h) + '</span>'; }
+  for(var h = 0; h < 24; h++){ timesHTML += '<span class="hl" style="top:' + (h * HOUR_H) + 'px">' + h + '</span>'; }
   $('#glTimes').innerHTML = timesHTML;
+  $('#gridBody').style.height = (24 * HOUR_H) + 'px';
 
   var t = now();
   var tMin = (t - today.getTime()) / 60000;
@@ -1730,13 +1769,28 @@ function renderTimetable(){
     });
   });
   renderDayGrid();
+  applyTtScroll();
 }
 
 /* =========================================================
    10) 챙김 탭 렌더 — 졸업 학점 · 구분별 · 졸업필수 체크
    ========================================================= */
-/* 졸업필수 과목의 현재 상태: 수강 중(시간표에 같은 이름) > 이수 완료(수동 체크) > 미이수
-   수강 중과 완료가 겹쳐도 '수강 중'으로만 셈 → 학점 이중 합산 0 */
+/* 과거 학기(보관 학기) — 현재 학기를 뺀 past/archived 학기 */
+function archivedTerms(){
+  var cid = curTerm().id;
+  return state.terms.filter(function(t){ return t.id !== cid && (t.archived || t.past); });
+}
+function findArchivedSubject(name){
+  var n = normName(name);
+  var terms = archivedTerms();
+  for(var i = 0; i < terms.length; i++){
+    var subs = terms[i].subjects || [];
+    for(var j = 0; j < subs.length; j++){ if(normName(subs[j].name) === n) return subs[j]; }
+  }
+  return null;
+}
+/* 졸업필수 과목의 현재 상태: 수강 중(현재 학기 시간표) > 이수 완료(수동 체크 · 과거 학기 시간표) > 미이수
+   같은 과목이 겹쳐도 한 상태로만 셈 → 학점 이중 합산 0 */
 function reqStatus(r){
   var n = normName(r.name);
   var subs = cSubj();
@@ -1744,6 +1798,8 @@ function reqStatus(r){
     if(normName(subs[i].name) === n) return { st:'taking', sub: subs[i] };
   }
   if(r.done) return { st:'done' };
+  var ps = findArchivedSubject(r.name);
+  if(ps) return { st:'done', sub: ps, fromPast: true };
   return { st:'todo' };
 }
 function reqGroups(){
@@ -1755,15 +1811,36 @@ function reqGroups(){
   });
   return { todo:todo, taking:taking, done:done };
 }
+/* 졸업필수 체크리스트 + 현재·과거 학기 시간표의 전필·교필을 과목명 정규화로 합쳐 중복 없이 한 목록으로 */
+function requiredAll(){
+  var out = [], seen = {};
+  state.required.forEach(function(r){
+    var n = normName(r.name); if(!n || seen[n]) return;
+    seen[n] = 1; out.push(r);
+  });
+  function addFrom(term){
+    (term.subjects || []).forEach(function(s){
+      if(s.cat !== '전필' && s.cat !== '교필') return;
+      var n = normName(s.name); if(!n || seen[n]) return;
+      seen[n] = 1;
+      out.push({ id:'auto:' + s.id, name:s.name, credit:s.credit, cat:s.cat, done:false, auto:true });
+    });
+  }
+  addFrom(curTerm());
+  archivedTerms().forEach(addFrom);
+  return out;
+}
 function doneRequiredCredits(){
   var c = 0;
-  state.required.forEach(function(r){ if(reqStatus(r).st === 'done') c += r.credit; });
+  requiredAll().forEach(function(r){ if(reqStatus(r).st === 'done') c += r.credit; });
   return c;
 }
-function catTotals(){
+function catTotals(gradOverride){
+  var G = gradOverride || state.grad;
   var T = {};
   CATS.forEach(function(k){ T[k] = { prevCnt:0, prevCr:0, nowCnt:0, nowCr:0, listCnt:0, listCr:0, doneCnt:0, doneCr:0, takeCnt:0, takeCr:0, todoCnt:0, todoCr:0 }; });
-  state.required.forEach(function(r){
+  /* ① 전필·교필 — 졸업필수 체크리스트 + 현재·과거 학기 시간표의 전필·교필 (과목명 중복 제거) */
+  requiredAll().forEach(function(r){
     var st = reqStatus(r).st;
     var row = T[r.cat] || T['전필'];
     row.listCnt++; row.listCr += r.credit;
@@ -1771,22 +1848,34 @@ function catTotals(){
     else if(st === 'taking'){ row.takeCnt++; row.takeCr += r.credit; }
     else { row.todoCnt++; row.todoCr += r.credit; }
   });
-  T['전선'].prevCnt = state.grad.prevElec.count; T['전선'].prevCr = state.grad.prevElec.credit;
-  T['교선'].prevCnt = state.grad.prevGen.count;  T['교선'].prevCr = state.grad.prevGen.credit;
+  /* ② 전선·교선 — 과거 학기 시간표 전부 자동 합산 + 기준 설정의 수동 보정(추가 학점) */
+  archivedTerms().forEach(function(t){
+    (t.subjects || []).forEach(function(s){
+      if(s.cat === '전선'){ T['전선'].prevCnt++; T['전선'].prevCr += s.credit; }
+      else if(s.cat === '교선'){ T['교선'].prevCnt++; T['교선'].prevCr += s.credit; }
+    });
+  });
+  var manE = G.prevElec || { count:0, credit:0 }, manG = G.prevGen || { count:0, credit:0 };
+  T['전선'].prevCnt += manE.count; T['전선'].prevCr += manE.credit;
+  T['교선'].prevCnt += manG.count; T['교선'].prevCr += manG.credit;
+  T._manualCr = manE.credit + manG.credit;
+  /* ③ 현재 학기 시간표 */
   cSubj().forEach(function(c){
     var row = T[c.cat] || T['전선']; row.nowCnt++; row.nowCr += c.credit;
   });
   return T;
 }
-function gradTotals(){
-  var T = catTotals();
+function gradTotals(gradOverride){
+  var G = gradOverride || state.grad;
+  var T = catTotals(G);
   var prevCr = T['전필'].prevCr + T['교필'].prevCr + T['전선'].prevCr + T['교선'].prevCr;
   var prevCnt = T['전필'].prevCnt + T['교필'].prevCnt + T['전선'].prevCnt + T['교선'].prevCnt;
   var nowCr = T['전필'].nowCr + T['교필'].nowCr + T['전선'].nowCr + T['교선'].nowCr;
   var nowCnt = T['전필'].nowCnt + T['교필'].nowCnt + T['전선'].nowCnt + T['교선'].nowCnt;
   var exp = prevCr + nowCr;
-  var req = state.grad.totalReq;
-  return { T:T, prevCr:prevCr, prevCnt:prevCnt, nowCr:nowCr, nowCnt:nowCnt, exp:exp, req:req, left:Math.max(0, req - exp) };
+  var req = G.totalReq;
+  var manualCr = T._manualCr || 0;
+  return { T:T, prevCr:prevCr, prevCnt:prevCnt, nowCr:nowCr, nowCnt:nowCnt, exp:exp, req:req, left:Math.max(0, req - exp), manualCr:manualCr, autoPrevCr:prevCr - manualCr };
 }
 
 function renderGrad(){
@@ -1794,7 +1883,9 @@ function renderGrad(){
   setTicker($('#gradTicker'), String(g.exp), { dur:900 });
   $('#gradSr').textContent = '예상 ' + g.exp + ' / ' + g.req + '학점';
   $('#gradReqNum').textContent = g.req;
-  $('#gradEq').innerHTML = '취득 <b>' + g.prevCr + '</b> + 이번 학기 <b>' + g.nowCr + '</b> = 예상 <b>' + g.exp + '</b> / ' + g.req + '학점';
+  var eq = '취득 <b>' + g.prevCr + '</b> + 이번 학기 <b>' + g.nowCr + '</b> = 예상 <b>' + g.exp + '</b> / ' + g.req + '학점';
+  if(g.manualCr > 0) eq += '<span class="grad-man">시간표 자동 ' + g.autoPrevCr + ' + 수동 보정 ' + g.manualCr + '</span>';
+  $('#gradEq').innerHTML = eq;
   var pPrev = Math.max(0, Math.min(100, g.prevCr / g.req * 100));
   var pNow = Math.max(0, Math.min(100 - pPrev, g.nowCr / g.req * 100));
   var gp = $('#gradPrev'), gn = $('#gradNow');
@@ -2070,9 +2161,19 @@ function openCourseSheet(id){
   openSheet();
 }
 
-function timeOptions(sel){
+function timeOptions(sel, isEnd){
+  var list = [];
+  if(isEnd){
+    for(var e = 15; e <= 1425; e += 15) list.push(e);
+    list.push(1439);   /* 23:59 종료 */
+    if(sel > 0 && sel <= 1439 && list.indexOf(sel) < 0) list.push(sel);
+  } else {
+    for(var s = 0; s <= 1425; s += 15) list.push(s);
+    if(sel >= 0 && sel < 1439 && list.indexOf(sel) < 0) list.push(sel);
+  }
+  list.sort(function(a, b){ return a - b; });
   var h = '';
-  for(var t = 540; t <= 1080; t += 15){ h += '<option value="' + t + '"' + (t === sel ? ' selected' : '') + '>' + fmtT(t) + '</option>'; }
+  for(var i = 0; i < list.length; i++){ var t = list[i]; h += '<option value="' + t + '"' + (t === sel ? ' selected' : '') + '>' + fmtT(t) + '</option>'; }
   return h;
 }
 function reqPickerHTML(){
@@ -2137,7 +2238,7 @@ function openCourseEdit(id){
       CATS.map(function(k){ return '<button class="seg-btn accent' + (k === chosenCat ? ' is-on' : '') + '" type="button" data-cat="' + k + '" aria-pressed="' + (k === chosenCat ? 'true' : 'false') + '">' + k + '</button>'; }).join('') +
     '</div></div>' +
     reqPickerHTML() +
-    '<div class="field"><span>학점</span><div class="stp-row"><div class="stp"><button class="step press" type="button" id="crMinus" aria-label="학점 줄이기">−</button><b class="stp-val" id="crVal">' + credit + '</b><button class="step press" type="button" id="crPlus" aria-label="학점 늘리기">+</button></div><span class="stp-hint">1 ~ 6학점</span></div></div>' +
+    '<div class="field"><span>학점</span><div class="stp-row"><div class="stp"><button class="step press" type="button" id="crMinus" aria-label="학점 줄이기">−</button><b class="stp-val" id="crVal">' + credit + '</b><button class="step press" type="button" id="crPlus" aria-label="학점 늘리기">+</button></div><span class="stp-hint">0 ~ 6학점</span></div></div>' +
     '<div class="field"><span>과목 색상</span><div class="color-row" id="colorRow" role="group" aria-label="과목 색상">' +
       CNAMES.map(function(nm, idx){ return '<button class="cdot press' + (idx === chosenColor ? ' is-on' : '') + '" type="button" data-col="' + idx + '" aria-label="' + nm + '" aria-pressed="' + (idx === chosenColor ? 'true' : 'false') + '" style="--dot-bg:' + dotBgs[idx] + ';--dot-ink:' + dotInks[idx] + '">' + CHKSVG + '</button>'; }).join('') +
     '</div></div>' +
@@ -2178,7 +2279,7 @@ function openCourseEdit(id){
         '<select class="ms-day" data-mf="d" aria-label="' + (i + 1) + '번째 수업 요일">' + [0,1,2,3,4].map(function(d){ return '<option value="' + d + '"' + (d === m[0] ? ' selected' : '') + '>' + DAY_KO[d + 1] + '</option>'; }).join('') + '</select>' +
         '<select data-mf="s" aria-label="' + (i + 1) + '번째 수업 시작 시간">' + timeOptions(m[1]) + '</select>' +
         '<span class="meet-tilde">–</span>' +
-        '<select data-mf="e" aria-label="' + (i + 1) + '번째 수업 종료 시간">' + timeOptions(m[2]) + '</select>' +
+        '<select data-mf="e" aria-label="' + (i + 1) + '번째 수업 종료 시간">' + timeOptions(m[2], true) + '</select>' +
         (meetings.length > 1 ? '<button class="icon-btn press meet-del" type="button" data-mdel="' + i + '" aria-label="' + (i + 1) + '번째 수업 시간 빼기">' + XICO + '</button>' : '') +
       '</div>';
     }).join('');
@@ -2202,13 +2303,13 @@ function openCourseEdit(id){
       syncCatButtons(); $('#crVal').textContent = String(credit);
     });
   });
-  $('#crMinus').addEventListener('click', function(){ credit = clampInt(credit - 1, 1, 6); $('#crVal').textContent = String(credit); });
-  $('#crPlus').addEventListener('click', function(){ credit = clampInt(credit + 1, 1, 6); $('#crVal').textContent = String(credit); });
+  $('#crMinus').addEventListener('click', function(){ credit = clampInt(credit - 1, 0, 6); $('#crVal').textContent = String(credit); });
+  $('#crPlus').addEventListener('click', function(){ credit = clampInt(credit + 1, 0, 6); $('#crVal').textContent = String(credit); });
   $('#meetList').addEventListener('change', function(e){
     var sel = e.target; if(sel.tagName !== 'SELECT') return;
     var row = sel.closest('.meet'); var i = Number(row.dataset.mi); var f = sel.dataset.mf;
     meetings[i][f === 'd' ? 0 : f === 's' ? 1 : 2] = Number(sel.value);
-    if(f === 's' && meetings[i][2] <= meetings[i][1]){ meetings[i][2] = Math.min(1080, meetings[i][1] + 75); }
+    if(f === 's' && meetings[i][2] <= meetings[i][1]){ meetings[i][2] = Math.min(1439, meetings[i][1] + 75); }
     renderMeetings();
   });
   $('#meetList').addEventListener('click', function(e){
@@ -2266,7 +2367,7 @@ function parseReqLine(line, defCat, defCredit){
   var parts = line.split(/\s*[,;\t]\s*/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length; });
   if(parts.length === 1){
     var m = /^(.*\S)(?:\s+|\s*[(\[]\s*)(\d)\s*(?:학점)?\s*[)\]]?$/.exec(parts[0]);
-    if(m && m[1].trim().length >= 2){ name = m[1].trim(); credit = clampInt(m[2], 1, 6); }
+    if(m && m[1].trim().length >= 2){ name = m[1].trim(); credit = clampInt(m[2], 0, 6); }
     else name = parts[0];
   } else {
     name = parts[0];
@@ -2275,8 +2376,8 @@ function parseReqLine(line, defCat, defCredit){
       if(p === '교필') cat = '교필';
       else if(p === '전필' || p === '필수') cat = '전필';
       else if(CAT_FIX[p] || CATS.indexOf(p) >= 0) cat = defCat;
-      else if(/^\d+$/.test(p)) credit = clampInt(p, 1, 6);
-      else if(/^\d+\s*학점$/.test(p)) credit = clampInt(parseInt(p, 10), 1, 6);
+      else if(/^\d+$/.test(p)) credit = clampInt(p, 0, 6);
+      else if(/^\d+\s*학점$/.test(p)) credit = clampInt(parseInt(p, 10), 0, 6);
     }
   }
   return { name: name.slice(0, 30), cat: cat, credit: credit };
@@ -2300,7 +2401,7 @@ function openReqSheet(id){
       '<button class="seg-btn accent' + (chosenCat === '교필' ? ' is-on' : '') + '" type="button" data-rcat="교필" aria-pressed="' + (chosenCat === '교필' ? 'true' : 'false') + '">교필</button>' +
     '</div></div>' +
     '<label class="field"><span>과목명</span><input id="rName" type="text" maxlength="30" placeholder="예: 운영체제" autocomplete="off" value="' + esc(r ? r.name : '') + '"></label>' +
-    '<div class="field"><span>학점</span><div class="stp-row"><div class="stp"><button class="step press" type="button" id="rCrMinus" aria-label="학점 줄이기">−</button><b class="stp-val" id="rCrVal">' + credit + '</b><button class="step press" type="button" id="rCrPlus" aria-label="학점 늘리기">+</button></div><span class="stp-hint">1 ~ 6학점</span></div></div>' +
+    '<div class="field"><span>학점</span><div class="stp-row"><div class="stp"><button class="step press" type="button" id="rCrMinus" aria-label="학점 줄이기">−</button><b class="stp-val" id="rCrVal">' + credit + '</b><button class="step press" type="button" id="rCrPlus" aria-label="학점 늘리기">+</button></div><span class="stp-hint">0 ~ 6학점</span></div></div>' +
     (editId ? '' : '<div class="field"><span>여러 과목 한 번에 넣기 (선택)</span>' +
       '<textarea id="rBulk" rows="3" placeholder="운영체제, 전필, 3&#10;알고리즘&#10;대학영어, 교필, 3" spellcheck="false" autocomplete="off"></textarea>' +
       '<button class="btn btn-ghost btn-sm press" type="button" id="rBulkAdd">여러 줄 한 번에 추가</button>' +
@@ -2317,8 +2418,8 @@ function openReqSheet(id){
     chosenCat = b.dataset.rcat;
     $$('#rCatSeg .seg-btn').forEach(function(x){ var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   });
-  $('#rCrMinus').addEventListener('click', function(){ credit = clampInt(credit - 1, 1, 6); $('#rCrVal').textContent = String(credit); });
-  $('#rCrPlus').addEventListener('click', function(){ credit = clampInt(credit + 1, 1, 6); $('#rCrVal').textContent = String(credit); });
+  $('#rCrMinus').addEventListener('click', function(){ credit = clampInt(credit - 1, 0, 6); $('#rCrVal').textContent = String(credit); });
+  $('#rCrPlus').addEventListener('click', function(){ credit = clampInt(credit + 1, 0, 6); $('#rCrVal').textContent = String(credit); });
 
   $('#rSave').addEventListener('click', function(){
     var err = $('#rErr');
@@ -2371,11 +2472,11 @@ function openReqSheet(id){
   openSheet();
 }
 
-/* ---------- 졸업 기준 · 이전 학기 설정 ---------- */
+/* ---------- 졸업 기준 · 수동 보정 설정 ---------- */
 function openGradSettings(){
   var draft = clone(state.grad);
   function prevBlock(cat, key){
-    return '<div class="prev-block"><div class="prev-head"><span class="cat t-sel">' + cat + '</span><span class="prev-note">이전 학기</span></div>' +
+    return '<div class="prev-block"><div class="prev-head"><span class="cat t-sel">' + cat + '</span><span class="prev-note">수동 보정 · 선택</span></div>' +
       '<div class="pg-row">' +
         '<div class="pg"><span class="pg-cap">과목 수</span><div class="stp"><button class="step press" type="button" data-gstep="' + key + '.count" data-d="-1" aria-label="' + cat + ' 과목 수 줄이기">−</button><b class="stp-val" data-gval="' + key + '.count">' + draft[key].count + '</b><button class="step press" type="button" data-gstep="' + key + '.count" data-d="1" aria-label="' + cat + ' 과목 수 늘리기">+</button></div></div>' +
         '<div class="pg"><span class="pg-cap">취득 학점</span><div class="stp"><button class="step press" type="button" data-gstep="' + key + '.credit" data-d="-1" aria-label="' + cat + ' 학점 줄이기">−</button><b class="stp-val" data-gval="' + key + '.credit">' + draft[key].credit + '</b><button class="step press" type="button" data-gstep="' + key + '.credit" data-d="1" aria-label="' + cat + ' 학점 늘리기">+</button></div></div>' +
@@ -2386,11 +2487,14 @@ function openGradSettings(){
       '<span class="chip">졸업 기준</span>' +
       '<button class="icon-btn press" type="button" data-close aria-label="닫기">' + XICO + '</button>' +
     '</div>' +
-    '<h2 class="sheet-title" id="sheetTitle">졸업 기준 · 이전 학기 설정</h2>' +
-    '<p class="sheet-sub">선택 과목은 과목명 없이 과목 수·학점만 넣어요. 전필·교필은 졸업필수 목록 학점 합계로 자동 계산돼요.</p>' +
+    '<h2 class="sheet-title" id="sheetTitle">졸업 기준 · 수동 보정</h2>' +
+    '<p class="sheet-sub">전필·교필·전선·교선 학점은 과거 학기 시간표와 졸업필수 목록에서 자동으로 합산돼요. 시간표에 넣지 않은 학점만 아래 수동 보정에 넣어 주세요.</p>' +
     '<div class="field"><span>졸업기준 총학점</span><div class="stp-row"><div class="stp"><button class="step press" type="button" id="grMinus" aria-label="졸업기준 1학점 줄이기">−</button><input class="stp-input" id="grVal" type="number" inputmode="numeric" min="60" max="240" step="1" aria-label="졸업기준 총학점 직접 입력" value="' + draft.totalReq + '"><button class="step press" type="button" id="grPlus" aria-label="졸업기준 1학점 늘리기">+</button></div><span class="stp-hint">60 ~ 240학점<br>1학점씩 · 직접 입력</span></div></div>' +
-    '<div class="sec-mini">이전 학기 취득 (선택 과목) <span>목록 없이 숫자만</span></div>' +
+    '<div class="sec-mini">시간표에 안 넣은 추가 학점 (선택 보정) <span>과목 수 · 학점</span></div>' +
     '<div class="counters">' + prevBlock('전선', 'prevElec') + prevBlock('교선', 'prevGen') + '</div>' +
+    '<p class="form-note">시간표와 겹치는 학점이 있다면 아래 보정값을 0으로 비워 주세요. 전에 ‘이번 학기 마감’으로 자동 더해진 값이 남아 있을 수 있어요.</p>' +
+    '<button class="btn btn-ghost btn-sm press" type="button" id="grZeroManual">수동 보정 0으로 비우기</button>' +
+    '<p class="form-note" id="grZeroNote" hidden>수동 보정을 0으로 비웠어요 · 아래 ‘저장하기’를 눌러 반영돼요.</p>' +
     '<div class="field-row"><label class="field"><span>전선 기준 학점 (선택)</span><input id="grElecReq" type="number" inputmode="numeric" min="0" max="80" placeholder="없음" value="' + (draft.elecReq ? draft.elecReq : '') + '"></label>' +
     '<label class="field"><span>교선 기준 학점 (선택)</span><input id="grGenReq" type="number" inputmode="numeric" min="0" max="80" placeholder="없음" value="' + (draft.genReq ? draft.genReq : '') + '"></label></div>' +
     '<p class="form-note">선택 과목 기준 학점은 비워 두면 막대 없이 과목 수·학점만 보여요.</p>' +
@@ -2402,10 +2506,17 @@ function openGradSettings(){
     '</div>';
 
   function updatePreview(){
-    var prev = draft.prevElec.credit + draft.prevGen.credit + doneRequiredCredits();
-    var nowCr = totalCredits(curTerm());
-    $('#gradPrevLine').innerHTML = '이전 <b>' + prev + '</b> + 이번 학기 <b>' + nowCr + '</b> = 예상 <b>' + (prev + nowCr) + '</b> / ' + draft.totalReq + '학점';
+    var g = gradTotals(draft);
+    $('#gradPrevLine').innerHTML = '취득 <b>' + g.prevCr + '</b>' + (g.manualCr > 0 ? (' (시간표 자동 ' + g.autoPrevCr + ' + 수동 보정 ' + g.manualCr + ')') : '') + ' + 이번 학기 <b>' + g.nowCr + '</b> = 예상 <b>' + g.exp + '</b> / ' + draft.totalReq + '학점';
   }
+  $('#grZeroManual').addEventListener('click', function(){
+    draft.prevElec = { count:0, credit:0 }; draft.prevGen = { count:0, credit:0 };
+    ['prevElec.count','prevElec.credit','prevGen.count','prevGen.credit'].forEach(function(k){
+      var el = $('#sheetBody [data-gval="' + k + '"]'); if(el) el.textContent = '0';
+    });
+    var zn = $('#grZeroNote'); if(zn) zn.hidden = false;
+    updatePreview();
+  });
   $('#grMinus').addEventListener('click', function(){ draft.totalReq = clampInt(draft.totalReq - 1, 60, 240); $('#grVal').value = String(draft.totalReq); $('#grErr').hidden = true; updatePreview(); });
   $('#grPlus').addEventListener('click', function(){ draft.totalReq = clampInt(draft.totalReq + 1, 60, 240); $('#grVal').value = String(draft.totalReq); $('#grErr').hidden = true; updatePreview(); });
   $('#grVal').addEventListener('input', function(){
@@ -2646,12 +2757,19 @@ function nextRegularSpec(cur){
   if(cur.sem === 1 || cur.sem === 'summer') return { year:cur.year, grade:cur.grade, sem:2 };
   return { year:cur.year + 1, grade:Math.min(6, cur.grade + 1), sem:1 };
 }
+function freshTermId(year, grade, sem){
+  /* 학기 ID는 수정해도 바꾸지 않지만, 예전 ID가 남아 있을 수 있어 새 학기 ID는 충돌을 피해 만든다 */
+  var base = 't' + year + '-' + grade + '-' + sem, id = base, k = 2;
+  var has = {}; state.terms.forEach(function(t){ has[t.id] = true; });
+  while(has[id]){ id = base + '-' + k; k++; }
+  return id;
+}
 function ensureTerm(year, grade, sem, past){
   for(var i = 0; i < state.terms.length; i++){
     var t = state.terms[i];
     if(t.year === year && t.grade === grade && t.sem === sem) return t;
   }
-  var nt = makeTerm('t' + year + '-' + grade + '-' + sem, year, grade, sem, past);
+  var nt = makeTerm(freshTermId(year, grade, sem), year, grade, sem, past);
   state.terms.push(nt);
   return nt;
 }
@@ -2681,11 +2799,9 @@ function closeCurrentTerm(){
   var pv = closingPreview(cur);
   /* ② 현재 학기 수강 중인 전필·교필(졸업필수 체크리스트 '수강 중') → 이수 완료(취소선) */
   pv.matched.forEach(function(r){ r.done = true; });
-  /* ③ 현재 학기 전선·교선 과목 수·학점 → 이전 학기 취득 누계 */
-  state.grad.prevElec = { count: Math.min(20, state.grad.prevElec.count + pv.eCnt), credit: Math.min(60, state.grad.prevElec.credit + pv.eCr) };
-  state.grad.prevGen  = { count: Math.min(20, state.grad.prevGen.count + pv.gCnt),  credit: Math.min(60, state.grad.prevGen.credit + pv.gCr) };
+  /* ③ 전선·교선은 학기를 보관하면 과거 학기 시간표로 자동 합산되므로 prevElec/prevGen에 따로 더하지 않는다 (2배 뻥튀기 방지) */
   /* ① 현재 학기 시간표 스냅샷을 과거 학기로 보관 */
-  cur.past = true; cur.closed = true; cur.locked = true;
+  cur.past = true; cur.archived = true; cur.closed = true; cur.locked = true;
   /* ④ 다음 학기를 새 현재 학기로 */
   var nt = nextTermFor(cur);
   if(!nt){ var sp = nextRegularSpec(cur); nt = ensureTerm(sp.year, sp.grade, sp.sem, false); }
@@ -2698,30 +2814,52 @@ function closeCurrentTerm(){
   return { cur:cur.id, next:nt.id, moved:pv.matched.length };
 }
 
-var termSheetMode = 'list';
+var termSheetMode = 'list', termEditId = null;
+var EDITICO = '<svg viewBox="0 0 24 24" class="ic"><path d="M4.5 19.5l4.2-1 9.6-9.6a2.1 2.1 0 00-3-3l-9.6 9.6-1.2 4z"/><path d="M13.4 7.1l3.5 3.5"/></svg>';
+var TRASHICO = '<svg viewBox="0 0 24 24" class="ic"><path d="M5 7.5h14"/><path d="M9.5 7.5V5.2h5v2.3"/><path d="M7 7.5l.8 11a1.8 1.8 0 001.8 1.7h4.8a1.8 1.8 0 001.8-1.7l.8-11"/><path d="M10.2 11v5.5M13.8 11v5.5"/></svg>';
 function termSheetHead(){
   return '<div class="sheet-head"><span class="chip">학기 선택 · 관리</span><button class="icon-btn press" type="button" data-close aria-label="닫기">' + XICO + '</button></div>';
 }
-function openTermSheet(){ termSheetMode = 'list'; drawTermSheet(); openSheet(); }
+function openTermSheet(){ termSheetMode = 'list'; termEditId = null; drawTermSheet(); openSheet(); }
 function drawTermSheet(){
   var ct = curTerm(), vt = viewTerm();
   if(termSheetMode === 'add'){ sheetBody.innerHTML = termSheetHead() + termAddHTML(ct, vt); wireTermAdd(ct); sheet.scrollTop = 0; return; }
   if(termSheetMode === 'confirm'){ sheetBody.innerHTML = termSheetHead() + termConfirmHTML(ct); wireTermConfirm(); sheet.scrollTop = 0; return; }
+  if(termSheetMode === 'edit'){
+    var et = termById(termEditId);
+    if(et){ sheetBody.innerHTML = termSheetHead() + termEditHTML(et); wireTermEdit(et); sheet.scrollTop = 0; return; }
+    termSheetMode = 'list';
+  }
+  if(termSheetMode === 'del'){
+    var dt = termById(termEditId);
+    if(dt && dt.id !== ct.id && state.terms.length > 1){ sheetBody.innerHTML = termSheetHead() + termDelHTML(dt); wireTermDel(dt); sheet.scrollTop = 0; return; }
+    termSheetMode = 'list';
+  }
   var list = sortTerms(state.terms).reverse();
   var rows = list.map(function(t){
-    var tag = t.id === ct.id ? '<span class="term-tag cur">현재</span>' : (t.past ? '<span class="term-tag past">과거 보관</span>' : '<span class="term-tag next">예정</span>');
+    var isCur = t.id === ct.id;
+    var tag = isCur ? '<span class="term-tag cur">현재</span>' : (t.past ? '<span class="term-tag past">과거 보관</span>' : '<span class="term-tag next">예정</span>');
     var n = t.subjects.length, cr = totalCredits(t);
     var sub = n + '과목 · ' + cr + '학점';
     if(t.schedule && t.schedule.start) sub += ' · 개강 ' + isoShort(t.schedule.start);
     else if(!t.past) sub += ' · 일정 미설정';
-    return '<button class="term-row press' + (t.id === ct.id ? ' is-cur' : '') + (t.id === vt.id ? ' is-view' : '') + '" type="button" data-term="' + esc(t.id) + '">' +
-      '<span class="term-row-main"><b>' + esc(termTitle(t)) + '</b><small>' + esc(sub) + '</small></span>' + tag + '</button>';
+    var canDel = !isCur && state.terms.length > 1;
+    var title = termTitle(t);
+    var delLabel = canDel ? (title + ' 삭제') : (isCur ? '현재 학기는 다른 학기를 현재로 옮긴 뒤 삭제할 수 있어요' : '학기는 최소 1개 남아야 해요');
+    return '<div class="term-row' + (isCur ? ' is-cur' : '') + (t.id === vt.id ? ' is-view' : '') + '" data-termrow="' + esc(t.id) + '">' +
+      '<button class="term-row-main press" type="button" data-term="' + esc(t.id) + '">' +
+        '<span class="term-row-top"><b>' + esc(title) + '</b>' + tag + '</span>' +
+        '<small>' + esc(sub) + '</small>' +
+      '</button>' +
+      '<button class="term-act press" type="button" data-term-edit="' + esc(t.id) + '" aria-label="' + esc(title) + ' 수정">' + EDITICO + '</button>' +
+      '<button class="term-act del press" type="button" data-term-del="' + esc(t.id) + '" aria-label="' + esc(delLabel) + '"' + (canDel ? '' : ' disabled') + '>' + TRASHICO + '</button>' +
+    '</div>';
   }).join('');
   sheetBody.innerHTML = termSheetHead() +
     '<h2 class="sheet-title" id="sheetTitle">학기 선택 · 관리</h2>' +
     '<p class="sheet-sub">학기를 바꾸면 시간표만 바뀌어요. 졸업 학점·구분별 학점·졸업필수 체크는 항상 현재 학기 기준으로 계산돼요.</p>' +
     '<div class="term-list" id="termList">' + rows + '</div>' +
-    '<p class="term-note">과거 학기는 실수로 바뀌지 않게 읽기 전용으로 열려요. 학기 화면 위 잠금을 풀면 수정할 수 있어요.</p>' +
+    '<p class="term-note">연도·학년·학기는 연필로 수정하고, 지운 학기는 휴지통으로 삭제해요. 과거 학기는 실수로 바뀌지 않게 읽기 전용으로 열려요.</p>' +
     '<div class="sheet-actions">' +
       '<button class="btn btn-ghost btn-full press" type="button" id="btnTermAdd">＋ 학기 추가 (과거 · 계절학기)</button>' +
       '<button class="btn btn-primary btn-full press" type="button" id="btnTermClose">이번 학기 마감 → 보관</button>' +
@@ -2734,17 +2872,93 @@ function drawTermSheet(){
       if(!wasCur) switchTab('timetable');   /* 다른 학기를 골랐으면 바로 그 시간표를 보여 준다 */
     });
   });
+  $$('#termList [data-term-edit]').forEach(function(b){
+    b.addEventListener('click', function(){ termEditId = b.dataset.termEdit; termSheetMode = 'edit'; drawTermSheet(); });
+  });
+  $$('#termList [data-term-del]').forEach(function(b){
+    b.addEventListener('click', function(){ if(b.disabled) return; termEditId = b.dataset.termDel; termSheetMode = 'del'; drawTermSheet(); });
+  });
   $('#btnTermAdd').addEventListener('click', function(){ termSheetMode = 'add'; drawTermSheet(); });
   $('#btnTermClose').addEventListener('click', function(){ termSheetMode = 'confirm'; drawTermSheet(); });
   sheet.scrollTop = 0;
 }
+function termSemOptions(sel){
+  var cur = (sel === 'summer' || sel === 'winter') ? sel : (Number(sel) === 2 ? '2' : '1');
+  return [['1','1학기'],['summer','여름학기'],['2','2학기'],['winter','겨울학기']].map(function(o){
+    return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>';
+  }).join('');
+}
+function termEditHTML(t){
+  return '<h2 class="sheet-title" id="sheetTitle">학기 수정</h2>' +
+    '<p class="sheet-sub">' + esc(termTitle(t)) + ' 학기의 연도·학년·학기를 바꿔요. 과목·출결·메모·휴강·주차 일정은 그대로 남아요.</p>' +
+    '<div class="field-row">' +
+      '<label class="field"><span>연도</span><input id="teYear" type="number" inputmode="numeric" min="2000" max="2099" value="' + t.year + '"></label>' +
+      '<label class="field"><span>학년</span><select id="teGrade">' + [1,2,3,4,5,6].map(function(g){ return '<option value="' + g + '"' + (g === t.grade ? ' selected' : '') + '>' + g + '학년</option>'; }).join('') + '</select></label>' +
+    '</div>' +
+    '<label class="field"><span>학기</span><select id="teSem">' + termSemOptions(t.sem) + '</select></label>' +
+    '<p class="form-note">바꾼 학기 순서에 맞게 학기 목록과 ‹ › 전환 순서가 자동으로 다시 정렬돼요.</p>' +
+    '<p class="field-err" id="teErr" hidden></p>' +
+    '<div class="sheet-actions">' +
+      '<button class="btn btn-primary btn-full press" type="button" id="teSave">저장하기</button>' +
+      '<button class="btn btn-ghost btn-full press" type="button" id="teBack">뒤로</button>' +
+    '</div>';
+}
+function wireTermEdit(t){
+  $('#teBack').addEventListener('click', function(){ termSheetMode = 'list'; drawTermSheet(); });
+  $('#teSave').addEventListener('click', function(){
+    var err = $('#teErr');
+    var y = parseInt($('#teYear').value, 10);
+    var g = parseInt($('#teGrade').value, 10);
+    var sv = $('#teSem').value;
+    var sem = (sv === 'summer' || sv === 'winter') ? sv : (Number(sv) === 2 ? 2 : 1);
+    if(isNaN(y) || y < 2000 || y > 2099){ err.hidden = false; err.textContent = '연도를 2000 ~ 2099 사이로 넣어 주세요'; return; }
+    if(isNaN(g) || g < 1 || g > 6){ err.hidden = false; err.textContent = '학년을 1 ~ 6학년 사이에서 골라 주세요'; return; }
+    var dupT = null;
+    state.terms.forEach(function(x){ if(x.id !== t.id && x.year === y && x.grade === g && x.sem === sem) dupT = x; });
+    if(dupT){ err.hidden = false; err.textContent = '이미 등록된 학기예요 (' + termTitle(dupT) + ') · 다른 연도·학년·학기를 골라 주세요'; return; }
+    err.hidden = true;
+    /* ID는 그대로 두고 연도·학년·학기만 바꿔 과목·출결·휴강·주차 연결을 유지한다 */
+    t.year = y; t.grade = g; t.sem = sem;
+    var ckT = curTerm();
+    if(t.id !== ckT.id){ t.past = termKeyOf(t) < termKeyOf(ckT); t.archived = t.past; }
+    save();
+    renderAll(); setBView(state.view, false);
+    termSheetMode = 'list'; drawTermSheet();
+    toast(termTitle(t) + '로 수정했어요');
+  });
+}
+function termDelHTML(t){
+  var n = t.subjects.length, cr = totalCredits(t);
+  var box = n > 0
+    ? '<div class="term-del-box"><b>' + n + '과목 · ' + cr + '학점 기록도 함께 삭제됩니다</b>이 학기의 시간표·출결·메모·휴강·주차 일정이 모두 지워지고 되돌릴 수 없어요.</div>'
+    : '<div class="term-del-box"><b>기록이 비어 있는 학기예요</b>이 학기의 주차 일정도 함께 삭제되고 되돌릴 수 없어요.</div>';
+  return '<h2 class="sheet-title" id="sheetTitle">학기를 삭제할까요?</h2>' +
+    '<p class="sheet-sub">' + esc(termTitle(t)) + '</p>' + box +
+    '<div class="sheet-actions">' +
+      '<button class="btn btn-danger btn-full press" type="button" id="tdGo">삭제</button>' +
+      '<button class="btn btn-ghost btn-full press" type="button" id="tdCancel">취소</button>' +
+    '</div>';
+}
+function wireTermDel(t){
+  $('#tdCancel').addEventListener('click', function(){ termSheetMode = 'list'; drawTermSheet(); });
+  $('#tdGo').addEventListener('click', function(){
+    if(t.id === curTerm().id || state.terms.length <= 1){ termSheetMode = 'list'; drawTermSheet(); return; }
+    state.terms = state.terms.filter(function(x){ return x.id !== t.id; });
+    if(state.viewTermId === t.id) state.viewTermId = state.currentTermId;
+    if(state.viewTermId === t.id) state.viewTermId = curTerm().id;
+    save();
+    renderAll(); setBView(state.view, false);
+    termSheetMode = 'list'; drawTermSheet();
+    toast(termTitle(t) + ' 학기를 삭제했어요');
+  });
+}
 function termAddHTML(ct, vt){
-  var y0 = vt.year || ct.year, g0 = Math.min(5, vt.grade || ct.grade);
+  var y0 = vt.year || ct.year, g0 = Math.min(6, vt.grade || ct.grade);
   return '<h2 class="sheet-title" id="sheetTitle">학기 추가</h2>' +
     '<p class="sheet-sub">지난 학기 · 계절학기 · 초과학기를 직접 추가해 시간표를 채워 둘 수 있어요.</p>' +
     '<div class="field-row">' +
       '<label class="field"><span>연도</span><input id="taYear" type="number" inputmode="numeric" min="2000" max="2100" value="' + y0 + '"></label>' +
-      '<label class="field"><span>학년</span><select id="taGrade">' + [1,2,3,4,5].map(function(g){ return '<option value="' + g + '"' + (g === g0 ? ' selected' : '') + '>' + g + '학년</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>학년</span><select id="taGrade">' + [1,2,3,4,5,6].map(function(g){ return '<option value="' + g + '"' + (g === g0 ? ' selected' : '') + '>' + g + '학년</option>'; }).join('') + '</select></label>' +
     '</div>' +
     '<label class="field"><span>학기</span><select id="taSem">' +
       '<option value="1">1학기</option><option value="summer">여름학기</option><option value="2">2학기</option><option value="winter">겨울학기</option>' +
@@ -2765,12 +2979,12 @@ function wireTermAdd(ct){
     var sv = $('#taSem').value;
     var sem = (sv === 'summer' || sv === 'winter') ? sv : (Number(sv) === 2 ? 2 : 1);
     if(isNaN(y) || y < 2000 || y > 2100){ err.hidden = false; err.textContent = '연도를 2000 ~ 2100 사이로 넣어 주세요'; return; }
-    if(isNaN(g) || g < 1 || g > 5){ err.hidden = false; err.textContent = '학년을 1 ~ 5학년 사이에서 골라 주세요'; return; }
+    if(isNaN(g) || g < 1 || g > 6){ err.hidden = false; err.textContent = '학년을 1 ~ 6학년 사이에서 골라 주세요'; return; }
     var dupT = null;
     state.terms.forEach(function(t){ if(t.year === y && t.grade === g && t.sem === sem) dupT = t; });
     if(dupT){ err.hidden = false; err.textContent = '이미 등록된 학기예요 (' + termTitle(dupT) + ')'; return; }
     var isPast = termKeyOf({ year:y, grade:g, sem:sem }) < termKeyOf(ct);
-    var nt = makeTerm('t' + y + '-' + g + '-' + sem, y, g, sem, isPast);
+    var nt = makeTerm(freshTermId(y, g, sem), y, g, sem, isPast);
     state.terms.push(nt); save();
     termSheetMode = 'list'; drawTermSheet();
     toast(termTitle(nt) + ' 학기를 추가했어요' + (isPast ? ' · 과거 보관' : ' · 예정 학기'));
@@ -2786,7 +3000,7 @@ function termConfirmHTML(cur){
       '<ul class="confirm-list">' +
         '<li><i></i><span>시간표 스냅샷 저장 — <b>' + cur.subjects.length + '과목 · ' + totalCredits(cur) + '학점</b></span></li>' +
         '<li><i></i><span>수강 중인 전필·교필 → 이수 완료(취소선) — <b>' + pv.matched.length + '과목 · ' + pv.matchedCr + '학점</b>' + (pv.matched.length ? ' (' + esc(pv.matched.map(function(r){ return r.name; }).join(', ')) + ')' : '') + '</span></li>' +
-        '<li><i></i><span>전선·교선 → 이전 학기 취득 누계에 합산 — <b>전선 ' + pv.eCnt + '과목 ' + pv.eCr + '학점 · 교선 ' + pv.gCnt + '과목 ' + pv.gCr + '학점</b></span></li>' +
+        '<li><i></i><span>전선·교선 → 과거 학기 시간표로 보관되어 챙김에 자동 합산 — <b>전선 ' + pv.eCnt + '과목 ' + pv.eCr + '학점 · 교선 ' + pv.gCnt + '과목 ' + pv.gCr + '학점</b> (수동 보정에는 더하지 않아요)</span></li>' +
         '<li><i></i><span>새 현재 학기 <b>' + esc(pv.nextTitle) + '</b> — 빈 시간표로 시작</span></li>' +
       '</ul>' +
     '</div>' +
@@ -3059,6 +3273,24 @@ function renderShareCanvas(){
   var padX = 16, TW = 44, gx = cardX + padX + TW, gRight = cardX + cardW - padX;
   var colW = (gRight - gx) / 5, hourH = 115, gridH = hourH * 9;
   var gy = cardY + 56, gBottom = gy + gridH;
+  /* 수업이 있는 시간대만 예쁘게 자동 맞춤 — 기본 09~18시, 새벽·야간 수업은 그 시간대까지 늘림 (0~24 clamp) */
+  var rStartH = 9, rEndH = 18, minS = 1440, maxE = 0, hasAny = false;
+  vt.subjects.forEach(function(c){
+    (schedOf(c, tt) || []).forEach(function(tm){
+      if(tm[0] < 0 || tm[0] > 4) return;
+      if(tm[1] < minS) minS = tm[1];
+      if(tm[2] > maxE) maxE = tm[2];
+      hasAny = true;
+    });
+  });
+  if(hasAny){
+    rStartH = Math.min(9, Math.max(0, Math.floor(minS / 60)));
+    rEndH = Math.max(18, Math.min(24, Math.ceil(maxE / 60)));
+    if(rEndH <= rStartH) rEndH = Math.min(24, rStartH + 6);
+  }
+  var rangeHours = rEndH - rStartH;
+  var rangeBase = rStartH * 60;
+  hourH = gridH / rangeHours;
   var today = curToday();
   var mon = weekMonday(today);
   var dates = [0,1,2,3,4].map(function(i){ return addDays(mon, i); });
@@ -3070,10 +3302,10 @@ function renderShareCanvas(){
     g.textAlign = 'left';
   });
   var hair = dark ? 'rgba(255,255,255,.10)' : 'rgba(45,60,85,.11)';
-  for(var h = 0; h <= 9; h++){
+  for(var h = 0; h <= rangeHours; h++){
     var ly = gy + h * hourH;
     g.fillStyle = hair; g.fillRect(gx, ly - 1, gRight - gx, 2);
-    cfont(g, 600, 23); g.fillStyle = ink3; g.textAlign = 'right'; g.fillText(String(9 + h), gx - 12, ly + 8); g.textAlign = 'left';
+    cfont(g, 600, 23); g.fillStyle = ink3; g.textAlign = 'right'; g.fillText(String(rStartH + h), gx - 12, ly + 8); g.textAlign = 'left';
   }
   for(var v = 0; v <= 5; v++){ g.fillStyle = hair; g.fillRect(gx + v * colW - 1, gy, 2, gridH); }
 
@@ -3086,7 +3318,9 @@ function renderShareCanvas(){
       var d = it[0], s = it[1], e = it[2];
       if(d < 0 || d > 4) return;
       var bx = gx + d * colW + 3;
-      var by = gy + (s - 540) / 60 * hourH + 3, bh = Math.max(46, (e - s) / 60 * hourH - 6);
+      var by = gy + (s - rangeBase) / 60 * hourH + 3, bh = Math.max(34, (e - s) / 60 * hourH - 6);
+      if(by + bh > gBottom - 2) bh = Math.max(22, gBottom - 2 - by);
+      if(by < gy + 2) by = gy + 2;
       var key = dstr(dates[d]) + ':' + c.id, cancelled = !!canc[key];
       g.save(); if(cancelled) g.globalAlpha = 0.45;
       g.fillStyle = pal[c.c]; crr(g, bx, by, bw, bh, 20); g.fill();
@@ -3125,10 +3359,10 @@ function renderShareCanvas(){
       if(c.prof){ cfont(g, 500, mSize); g.save(); g.globalAlpha *= 0.82; g.fillText(c.prof, bx + padXB, profBase); g.restore(); }
       if(cancelled){ cfont(g, 800, 20); g.fillStyle = palk[c.c]; g.textAlign = 'right'; g.fillText('휴강', bx + bw - 10, by + 28); g.textAlign = 'left'; }
       g.restore();
-      shareChecks.push({ name:c.name, blockW:Math.round(bw*10)/10, maxW:Math.round(maxW*10)/10, roomW:Math.round(roomW*10)/10, profW:Math.round(profW*10)/10, nameW:Math.round(nw*10)/10, nameSize:nSize, metaSize:mSize, boxH:Math.round(bh*10)/10 });
+      shareChecks.push({ name:c.name, blockW:Math.round(bw*10)/10, maxW:Math.round(maxW*10)/10, roomW:Math.round(roomW*10)/10, profW:Math.round(profW*10)/10, nameW:Math.round(nw*10)/10, nameSize:nSize, metaSize:mSize, boxH:Math.round(bh*10)/10, top:Math.round(by*10)/10, bottom:Math.round((by+bh)*10)/10 });
     });
   });
-  if(window.__campusTime){ window.__campusTime.lastShare = { head: dates.map(function(d){ return DAY_KO[d.getDay()]; }), title: headTxt, term: termTitle(vt), sub: cr + '학점 · ' + n + '과목', W: W, H: H, M: M, cardX: cardX, cardY: cardY, cardW: cardW, cardH: cardH, colW: Math.round(colW*10)/10, blockW: Math.round(bw*10)/10, hourH: hourH, gridTop: gy, gridBottom: gBottom, metaOverflow: Math.round(maxOverflow*10)/10, blocks: shareChecks }; }
+  if(window.__campusTime){ window.__campusTime.lastShare = { head: dates.map(function(d){ return DAY_KO[d.getDay()]; }), title: headTxt, term: termTitle(vt), sub: cr + '학점 · ' + n + '과목', W: W, H: H, M: M, cardX: cardX, cardY: cardY, cardW: cardW, cardH: cardH, colW: Math.round(colW*10)/10, blockW: Math.round(bw*10)/10, hourH: Math.round(hourH*100)/100, rangeStart: rStartH, rangeEnd: rEndH, gridTop: gy, gridBottom: gBottom, metaOverflow: Math.round(maxOverflow*10)/10, blocks: shareChecks }; }
   return cv;
 }
 
@@ -3177,8 +3411,9 @@ document.addEventListener('click', function(e){
   if((el = e.target.closest('[data-req-toggle]'))){
     var rid = el.dataset.reqToggle;
     var r = state.required.filter(function(x){ return x.id === rid; })[0]; if(!r) return;
-    var st = reqStatus(r).st;
-    if(st === 'taking'){ toast('시간표에 수강 중이라 자동으로 체크·취소선이 돼 있어요'); return; }
+    var rst = reqStatus(r);
+    if(rst.st === 'taking'){ toast('시간표에 수강 중이라 자동으로 체크·취소선이 돼 있어요'); return; }
+    if(rst.st === 'done' && rst.fromPast && !r.done){ toast('과거 학기 시간표에 있어서 자동으로 이수 완료(취소선) 처리돼 있어요'); return; }
     r.done = !r.done; save(); renderCare();
     toast(r.done ? "'" + r.name + "' 이수 완료로 표시했어요" : "'" + r.name + "' 완료 표시를 풀었어요");
     return;
@@ -3219,6 +3454,13 @@ $('#btnRestore').addEventListener('click', function(){ openRestoreSheet('', '');
 $('#btnLockPng').addEventListener('click', function(){ showPngSheet(renderLockCanvas(), '잠금화면 PNG', '1170 × 2532 · 아이폰 잠금화면 배경', 'timetable-lockscreen'); });
 $('#btnSharePng').addEventListener('click', function(){ showPngSheet(renderShareCanvas(), '단톡 공유 PNG', '1080 × 1350 · 단체톡 공유용', 'timetable-share'); });
 document.addEventListener('touchstart', function(){}, { passive:true });
+(function(){
+  var gs = $('#gridScroll'), ds = $('#dayScroll');
+  function markWeek(){ ttScrollUser = true; }
+  function markDay(){ dayScrollUser = true; }
+  if(gs){ ['wheel','touchstart','pointerdown'].forEach(function(ev){ gs.addEventListener(ev, markWeek, { passive:true }); }); }
+  if(ds){ ['wheel','touchstart','pointerdown'].forEach(function(ev){ ds.addEventListener(ev, markDay, { passive:true }); }); }
+})();
 
 /* =========================================================
    14) 시작 & 시계
@@ -3243,7 +3485,9 @@ setBView(state.view, false);
 setInterval(tick, 200);
 window.__campusTime = { getState: function(){ return state; }, setTab: switchTab, openCourse: openCourseSheet, setBView: setBView, normName: normName,
   curTerm: curTerm, viewTerm: viewTerm, termTitle: termTitle, weekForSchedule: weekForSchedule, weekOfTerm: weekOfTerm,
-  setViewTerm: setViewTerm, openTermSheet: openTermSheet, openWeekSheet: openWeekSheet, closeCurrentTerm: closeCurrentTerm };
+  setViewTerm: setViewTerm, openTermSheet: openTermSheet, openWeekSheet: openWeekSheet, closeCurrentTerm: closeCurrentTerm,
+  gradTotals: function(g){ return gradTotals(g); }, catTotals: function(g){ return catTotals(g); }, reqStatus: reqStatus, reqGroups: reqGroups,
+  archivedTerms: archivedTerms, renderShare: renderShareCanvas, openGradSettings: openGradSettings };
 })();
 </script>
 </body>
