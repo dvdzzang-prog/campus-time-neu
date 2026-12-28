@@ -1062,8 +1062,8 @@ function samplePastSubjects(){
 }
 function defaultTerms(){
   var terms = [
-    makeTerm('t2025-1-1', 2025, 1, 1, true), makeTerm('t2025-1-2', 2025, 1, 2, true),
-    makeTerm('t2026-2-1', 2026, 2, 1, true), makeTerm('t2026-2-2', 2026, 2, 2, true),
+    makeTerm('t2023-1-1', 2023, 1, 1, true), makeTerm('t2023-1-2', 2023, 1, 2, true),
+    makeTerm('t2024-2-1', 2024, 2, 1, true), makeTerm('t2026-2-2', 2026, 2, 2, true),
     makeTerm('t2027-3-1', 2027, 3, 1, false), makeTerm('t2027-3-2', 2027, 3, 2, false),
     makeTerm('t2028-4-1', 2028, 4, 1, false), makeTerm('t2028-4-2', 2028, 4, 2, false)
   ];
@@ -1144,6 +1144,25 @@ function normalizeTerm(raw){
   return { id:id, year:year, grade:grade, sem:sem, past:!!raw.past, closed:!!raw.closed, locked: raw.locked !== false,
            schedule:{ start:start, end:end, totalWeeks:tw, midWeek:mid, finalWeek:fin }, subjects:subjects, att:att, memos:memos, cancelled:cancelled };
 }
+function migrateTermIds(terms, curId, viewId){
+  /* 옛 기본 학기 ID(t2025-1-1 · t2025-1-2 · t2026-2-1) → 실제 학기 이력 ID.
+     새 ID(t2023-1-1 · t2023-1-2 · t2024-2-1)가 하나라도 이미 있으면 손대지 않는다. */
+  var has = {};
+  terms.forEach(function(t){ has[t.id] = true; });
+  if(has['t2023-1-1'] || has['t2023-1-2'] || has['t2024-2-1']) return { curId:curId, viewId:viewId };
+  if(!(has['t2025-1-1'] && has['t2025-1-2'] && has['t2026-2-1'])) return { curId:curId, viewId:viewId };
+  var map = {
+    't2025-1-1': { id:'t2023-1-1', year:2025, grade:1, sem:1, to:2023 },
+    't2025-1-2': { id:'t2023-1-2', year:2025, grade:1, sem:2, to:2023 },
+    't2026-2-1': { id:'t2024-2-1', year:2026, grade:2, sem:1, to:2024 }
+  };
+  terms.forEach(function(t){
+    var m = map[t.id];
+    if(m && t.year === m.year && t.grade === m.grade && Number(t.sem) === m.sem){ t.id = m.id; t.year = m.to; }
+  });
+  function remap(id){ return (id && map[id]) ? map[id].id : id; }
+  return { curId:remap(curId), viewId:remap(viewId) };
+}
 function normalizeState(s){
   var d = defaultState();
   if(!s || typeof s !== 'object') return d;
@@ -1175,9 +1194,11 @@ function normalizeState(s){
       if(s.cancelled && typeof s.cancelled === 'object'){ Object.keys(s.cancelled).forEach(function(k){ if(s.cancelled[k]) cur0.cancelled[k] = true; }); }
     }
   }
+  /* 옛 기본 학기 ID → 실제 학기 이력 ID 자동 이관 (과목·출결·메모·설정은 그대로 보존) */
+  var mig = migrateTermIds(d.terms, s.currentTermId, s.viewTermId);
   /* currentTermId 보정 — 지정된 현재 학기가 없으면(구버전 이전 포함) 첫 번째 비보관 학기, 그도 없으면 마지막 학기 */
   var ct = null;
-  for(var i = 0; i < d.terms.length; i++){ if(d.terms[i].id === s.currentTermId) ct = d.terms[i]; }
+  for(var i = 0; i < d.terms.length; i++){ if(d.terms[i].id === mig.curId) ct = d.terms[i]; }
   if(!ct){
     var sortedT = sortTerms(d.terms);
     for(var j = 0; j < sortedT.length; j++){ if(!sortedT[j].past){ ct = sortedT[j]; break; } }
